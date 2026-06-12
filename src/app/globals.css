@@ -1,26 +1,138 @@
 @import "tailwindcss";
 
+@theme {
+  --color-primary: #FF6B35;
+  --color-secondary: #1A1A1A;
+  --color-accent: #FFD166;
+  --color-background: #0F0F0F;
+  --color-surface: #1C1C1C;
+  --color-surface-hover: #262626;
+  --color-text-light: #FFFFFF;
+  --color-text-muted: #A0A0A0;
+  
+  --color-gold: #D4AF37;
+  --color-saffron: #FF9933;
+  --color-cream: #F5E6C8;
+
+  --font-serif: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-inter), "Inter", sans-serif;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0F0F0F;
+  --foreground: #FFFFFF;
+  --primary: #FF6B35;
+  --secondary: #1A1A1A;
+  --accent: #FFD166;
+  --surface: #1C1C1C;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: var(--background);
+  color: var(--foreground);
 }
 
 body {
-  background: var(--background);
+  font-family: var(--font-sans), sans-serif;
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0F0F0F;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2A2A2A;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF6B35;
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  background: rgba(28, 28, 28, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-panel-heavy {
+  background: rgba(15, 15, 15, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-card {
+  background: rgba(28, 28, 28, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  background: rgba(28, 28, 28, 0.6);
+  border-color: rgba(255, 107, 53, 0.3);
+  box-shadow: 0 10px 30px -10px rgba(255, 107, 53, 0.15);
+  transform: translateY(-4px);
+}
+
+/* Glow effects */
+.glow-primary {
+  box-shadow: 0 0 40px rgba(255, 107, 53, 0.15);
+}
+
+.glow-accent {
+  box-shadow: 0 0 40px rgba(255, 209, 102, 0.15);
+}
+
+.glow-gold {
+  box-shadow: 0 0 40px rgba(212, 175, 55, 0.15);
+}
+
+.glow-text {
+  text-shadow: 0 0 15px rgba(255, 107, 53, 0.3);
+}
+
+.glow-text-gold {
+  text-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+}
+
+/* Typography styles */
+.heading-font {
+  font-family: var(--font-serif), serif;
+}
+
+/* Custom Hide Scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Ken Burns image slider zoom animation */
+@keyframes smoothScale {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.15);
+  }
+}
+
+.animate-smooth-scale {
+  animation: smoothScale 7s linear forwards;
 }
